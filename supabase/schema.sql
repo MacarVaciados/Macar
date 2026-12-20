@@ -102,6 +102,11 @@ drop policy if exists "agenda: la propia" on public.agenda;
 create policy "agenda: la propia" on public.agenda for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- ---------- Permisos: solo usuarios con sesión iniciada (anon no tiene acceso) ----------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles, public.obras, public.machines, public.orders, public.agenda to authenticated;
+grant execute on function public.is_admin() to authenticated;
+
 -- ---------- Tiempo real: avisar a los dispositivos de cada cambio ----------
 do $$
 declare t text;
