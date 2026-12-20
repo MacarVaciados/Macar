@@ -1,6 +1,6 @@
 // Service worker de Macar: guarda la app para que abra rápido y sin conexión.
 // Al publicar una versión nueva, sube el número de VERSION.
-const VERSION = 'macar-v18';
+const VERSION = 'macar-v19';
 const SHELL = ['./', './index.html', './config.js', './sync.js', './vendor/supabase.js', './manifest.webmanifest',
   './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); self.skipWaiting(); });
